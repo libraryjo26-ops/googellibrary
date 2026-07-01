@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة قوقل | خدمات طلابية وجامعية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A1628;
+    --bg-2:#0F1F38;
+    --panel:#12233F;
+    --ink:#EDEFF4;
+    --muted:#9FB0C8;
+    --blue:#4285F4;
+    --green:#34A853;
+    --gold:#D8A93B;
+    --red:#EA4335;
+    --line:#23395C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Tajawal',sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Amiri',serif;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* ===== Page switching (single-page navigation) ===== */
+  .page{display:none;}
+  .page.active{display:block;}
+
+  /* ===== Nav ===== */
+  .shelf-nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,22,40,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px solid var(--gold);
+  }
+  .shelf-row{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    max-width:1100px;margin:0 auto;padding:12px 24px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{height:38px;width:38px;border-radius:8px;object-fit:cover;}
+  .brand span{font-family:'Amiri',serif;font-size:19px;color:var(--ink);}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;align-items:center;}
+  .nav-links a{
+    padding:10px 16px;font-size:14px;color:var(--muted);
+    border-bottom:2px solid transparent;transition:.2s;cursor:pointer;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--gold);border-color:var(--gold);outline:none;}
+  .nav-links a.current{color:var(--gold);border-color:var(--gold);}
+  .edit-toggle{
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    font-size:12px;padding:8px 14px;cursor:pointer;border-radius:4px;margin-right:4px;
+  }
+  .edit-toggle:hover{border-color:var(--gold);color:var(--gold);}
+  .edit-toggle.is-on{border-color:var(--green);color:var(--green);}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    padding:88px 0 76px;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(66,133,244,.18), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(216,169,59,.12), transparent 40%),
+      var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;max-width:1000px;
+  }
+  .hero-media{
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-media .logo-frame{
+    background:radial-gradient(circle at 50% 35%, rgba(216,169,59,.16), transparent 60%),var(--panel);
+    border:1px solid var(--line);
+    border-radius:50%;
+    padding:18px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(216,169,59,.25) inset;
+  }
+  .hero-media img{
+    width:280px;height:280px;border-radius:50%;object-fit:cover;display:block;
+  }
+  .eyebrow{
+    color:var(--gold);font-weight:700;letter-spacing:3px;font-size:13px;
+    border-right:3px solid var(--gold);padding-right:10px;display:inline-block;margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.3;color:var(--ink);margin-bottom:20px;}
+  .hero h1 .accent{color:var(--blue);}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:46ch;margin-bottom:32px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--blue);color:#fff;
+    padding:14px 28px;border-radius:4px;font-weight:700;font-size:15px;
+    border:1px solid var(--blue);cursor:pointer;transition:.2s;
+  }
+  .btn:hover{background:#2e63c8;}
+  .btn.ghost{background:transparent;color:var(--gold);border-color:var(--gold);}
+  .btn.ghost:hover{background:var(--gold);color:var(--bg);}
+
+  section{padding:80px 0;}
+  .section-head{margin-bottom:48px;max-width:60ch;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:clamp(26px,3.2vw,38px);color:var(--ink);}
+  .section-head p{color:var(--muted);margin-top:12px;font-size:16px;}
+
+  /* ===== Services ===== */
+  .services{background:var(--bg-2);}
+  .grid-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;}
+  .service-card{
+    background:var(--panel);border:1px solid var(--line);
+    padding:28px 24px;border-top:3px solid var(--blue);
+  }
+  .service-card:nth-child(2){border-top-color:var(--red);}
+  .service-card:nth-child(3){border-top-color:var(--gold);}
+  .service-card:nth-child(4){border-top-color:var(--green);}
+  .service-card h3{font-size:18px;margin-bottom:10px;color:var(--ink);}
+  .service-card p{font-size:14px;color:var(--muted);}
+
+  /* ===== Recommend ===== */
+  .recommend{background:var(--bg);}
+  .form-card{
+    background:var(--panel);color:var(--ink);
+    padding:36px;border:1px solid var(--line);border-top:3px solid var(--gold);max-width:680px;
+  }
+  label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--gold);}
+  input,select,textarea{
+    width:100%;padding:12px 14px;margin-bottom:20px;
+    border:1px solid var(--line);background:var(--bg-2);
+    font-family:'Tajawal',sans-serif;font-size:15px;color:var(--ink);
+  }
+  textarea{resize:vertical;min-height:90px;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;}
+  .hint{font-size:13px;color:var(--muted);margin-top:-12px;margin-bottom:20px;}
+
+  /* ===== Order / Payment ===== */
+  .order{background:var(--bg-2);}
+  .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .pay-card{
+    background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--blue);padding:32px;
+  }
+  .pay-card h3{font-family:'Amiri',serif;color:var(--ink);font-size:22px;margin-bottom:18px;}
+  .wallet-box{
+    background:var(--bg-2);border:1px dashed var(--gold);
+    padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;
+  }
+  .wallet-box .num{font-size:20px;font-weight:900;color:var(--gold);letter-spacing:1px;direction:ltr;text-align:left;}
+  .copy-btn{
+    border:1px solid var(--gold);background:transparent;color:var(--gold);
+    padding:8px 14px;font-size:13px;cursor:pointer;font-weight:700;
+  }
+  .copy-btn:hover{background:var(--gold);color:var(--bg);}
+  .steps{list-style:none;counter-reset:step;}
+  .steps li{
+    counter-increment:step;position:relative;padding-right:38px;margin-bottom:14px;font-size:15px;color:var(--ink);
+  }
+  .steps li::before{
+    content:counter(step);position:absolute;right:0;top:0;
+    width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;
+    font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .file-drop{
+    border:2px dashed var(--line);background:var(--bg-2);
+    padding:28px;text-align:center;color:var(--muted);font-size:14px;margin-bottom:20px;cursor:pointer;
+  }
+  .file-drop.has-file{border-color:var(--green);color:var(--green);}
+  #invoicePreview{margin-top:14px;max-height:220px;border:1px solid var(--line);display:none;}
+  .note{
+    background:#2A2210;border-right:4px solid var(--gold);padding:14px 16px;font-size:14px;color:#F0D9A0;margin-top:18px;
+  }
+  .order-date-box{
+    background:var(--bg-2);border:1px solid var(--line);padding:10px 14px;font-size:13px;color:var(--muted);margin-bottom:20px;
+  }
+  .order-date-box strong{color:var(--gold);}
+
+  /* ===== Reviews ===== */
+  .reviews{background:var(--bg-2);}
+  .reviews-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start;}
+  .review-card{
+    background:var(--panel);border:1px solid var(--line);border-right:3px solid var(--gold);
+    padding:22px;margin-bottom:18px;
+  }
+  .review-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-family:'Amiri',serif;font-size:17px;flex-shrink:0;
+  }
+  .review-name{font-weight:700;font-size:15px;color:var(--ink);}
+  .review-stars{color:var(--gold);font-size:14px;letter-spacing:2px;}
+  .review-text{font-size:14px;color:var(--muted);line-height:1.8;}
+  .review-date{font-size:12px;color:var(--muted);margin-top:10px;opacity:.7;}
+  .empty-state{color:var(--muted);font-size:14px;padding:18px;border:1px dashed var(--line);text-align:center;}
+  .star-pick{display:flex;gap:6px;margin-bottom:20px;font-size:26px;}
+  .star-pick span{cursor:pointer;color:var(--line);transition:.15s;}
+  .star-pick span.active{color:var(--gold);}
+  .review-del{
+    margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--muted);
+    padding:6px 12px;font-size:12px;cursor:pointer;
+  }
+  .review-del:hover{border-color:var(--red);color:var(--red);}
+
+  /* ===== Announcements ===== */
+  .announcements{background:var(--bg);}
+  .ann-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start;}
+  .ann-card{
+    background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);
+    padding:22px;margin-bottom:18px;
+  }
+  .ann-card h4{font-size:16px;color:var(--ink);margin-bottom:8px;}
+  .ann-card p{font-size:14px;color:var(--muted);margin-bottom:6px;}
+  .ann-card img{border:1px solid var(--line);margin-bottom:14px;}
+  .ann-card video{border:1px solid var(--line);margin-bottom:14px;background:#000;}
+  .ann-tag{
+    display:inline-block;font-size:11px;color:var(--red);border:1px solid var(--red);
+    padding:2px 10px;border-radius:20px;margin-bottom:10px;font-weight:700;
+  }
+  .admin-gate{
+    background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);
+    padding:22px;font-size:14px;color:var(--muted);
+  }
+  .admin-gate input{margin-bottom:14px;}
+  .admin-gate .err{color:var(--red);font-size:13px;margin-bottom:10px;display:none;}
+  .ann-del{
+    margin-top:10px;border:1px solid var(--line);background:transparent;color:var(--muted);
+    padding:6px 12px;font-size:12px;cursor:pointer;
+  }
+  .ann-del:hover{border-color:var(--red);color:var(--red);}
+  .admin-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green);
+    border:1px solid var(--green);padding:4px 10px;border-radius:20px;margin-bottom:16px;
+  }
+  .admin-logout{
+    background:transparent;border:1px solid var(--line);color:var(--muted);
+    font-size:12px;padding:4px 10px;cursor:pointer;margin-bottom:16px;margin-right:8px;
+  }
+
+  /* ===== Comments on announcements ===== */
+  .comments-box{
+    margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;
+  }
+  .comments-box h5{font-size:13px;color:var(--gold);margin-bottom:10px;}
+  .comment-item{
+    background:var(--bg-2);border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;font-size:13px;
+  }
+  .comment-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+  .comment-head strong{color:var(--ink);font-size:13px;}
+  .comment-date{font-size:11px;color:var(--muted);opacity:.7;}
+  .comment-item p{color:var(--muted);font-size:13px;margin-bottom:6px;}
+  .comment-del{
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    padding:4px 10px;font-size:11px;cursor:pointer;
+  }
+  .comment-del:hover{border-color:var(--red);color:var(--red);}
+  .empty-comment{font-size:13px;color:var(--muted);opacity:.7;margin-bottom:8px;}
+  .comment-form{margin-top:10px;}
+  .comment-form input, .comment-form textarea{margin-bottom:10px;font-size:13px;padding:9px 12px;}
+  .comment-form textarea{min-height:60px;}
+
+  /* ===== Notes ===== */
+  .notes{background:var(--bg-2);}
+  .notes-wrap{max-width:680px;}
+
+
+  .contact{background:var(--bg);}
+  .grid-contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+  .contact-card{
+    background:var(--panel);border:1px solid var(--line);padding:26px;text-align:center;position:relative;
+  }
+  .contact-card .ic{font-size:26px;margin-bottom:10px;}
+  .contact-card h4{font-size:15px;color:var(--gold);margin-bottom:8px;}
+  .contact-card p, .contact-card a{font-size:14px;color:var(--ink);}
+  .contact-card a:hover{color:var(--blue);}
+
+  footer{
+    background:var(--bg-2);color:var(--muted);padding:44px 0;text-align:center;font-size:14px;
+    border-top:2px solid var(--gold);
+  }
+  footer .serif{color:var(--gold);font-size:22px;margin-bottom:10px;}
+  footer .mgmt{color:var(--ink);font-size:14px;margin-top:6px;}
+
+  /* ===== Edit mode (password protected on-page editing) ===== */
+  [data-editable]{outline:1px dashed transparent;border-radius:3px;transition:.15s;}
+  body.edit-on [data-editable]{outline-color:rgba(216,169,59,.55);cursor:text;}
+  body.edit-on [data-editable]:hover{outline-color:var(--gold);background:rgba(216,169,59,.06);}
+  body.edit-on [data-editable]:focus{outline:2px solid var(--blue);background:rgba(66,133,244,.08);}
+  .edit-banner{
+    display:none;background:#2A2210;color:#F0D9A0;border-bottom:1px solid var(--gold);
+    font-size:13px;text-align:center;padding:8px 12px;
+  }
+  body.edit-on .edit-banner{display:block;}
+  .edit-del{
+    display:none;border:1px solid var(--line);background:transparent;color:var(--muted);
+    padding:5px 10px;font-size:11px;cursor:pointer;position:absolute;top:10px;left:10px;
+  }
+  body.edit-on .edit-del{display:inline-block;}
+  .edit-del:hover{border-color:var(--red);color:var(--red);}
+  .service-card,.ann-card,.review-card{position:relative;}
+
+  @media (max-width:800px){
+    .order-grid,.ann-layout,.reviews-layout{grid-template-columns:1fr;}
+    .hero-grid{grid-template-columns:1fr;text-align:center;}
+    .hero-media{order:-1;}
+    .hero-media img{width:200px;height:200px;}
+    .hero{padding:60px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="edit-banner">✏️ وضع التعديل مفعّل — اضغط على أي نص لتعديله، أو استخدم زر الحذف الذي يظهر على البطاقات. التغييرات تُحفظ في هذا المتصفح.</div>
+
+<nav class="shelf-nav">
+  <div class="shelf-row">
+    <div class="brand">
+      <img src="logo.png" alt="مكتبة قوقل">
+      <span>مكتبة قوقل</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#recommend">التوصيات</a>
+      <a href="#order">الطلب والدفع</a>
+      <a href="#reviews">آراء الطلاب</a>
+      <a href="#announcements">الإعلانات</a>
+      <a href="#notes">ملاحظاتك</a>
+      <a href="#contact">تواصل معنا</a>
+      <button type="button" class="edit-toggle" id="editToggleBtn">🔒 وضع التعديل</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero page" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">خدمات شاملة للطلبة والجامعات</span>
+      <h1 data-editable>مكتبة <span class="accent">قوقل</span><br>شريكك الدراسي في مخيم الزعتري</h1>
+      <p class="lead" data-editable>نقدّم خدمات طباعة وتصوير وتجليد وطلبات جامعية متكاملة، مع توصية كتب شخصية عبر البريد الإلكتروني، وطلب وتوصيل سهل وسريع.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#services" class="btn">تصفّح خدماتنا</a>
+        <a href="#contact" class="btn ghost">تواصل معنا</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="logo-frame">
+        <img src="logo.png" alt="شعار مكتبة قوقل">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="services page" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">خدماتنا</span>
+      <h2 data-editable>كل ما يحتاجه الطالب في مكان واحد</h2>
+      <p data-editable>مكتبة قوقل تقدّم باقة متكاملة من الخدمات الطلابية والجامعية بجودة عالية وأسعار مناسبة.</p>
+    </div>
+    <div class="grid-services">
+      <div class="service-card">
+        <h3 data-editable>طباعة وتصوير</h3>
+        <p data-editable>طباعة أبحاث وتقارير ورسائل جامعية بجودة عالية، بالأبيض والأسود والألوان.</p>
+      </div>
+      <div class="service-card">
+        <h3 data-editable>تجليد وتغليف</h3>
+        <p data-editable>تجليد المشاريع والرسائل الجامعية بأشكال احترافية تناسب متطلبات الجامعات.</p>
+      </div>
+      <div class="service-card">
+        <h3 data-editable>قرطاسية جامعية</h3>
+        <p data-editable>كل مستلزمات الطالب من دفاتر وأقلام وأدوات مكتبية متوفرة دائمًا.</p>
+      </div>
+      <div class="service-card">
+        <h3 data-editable>توصية وطلب كتب</h3>
+        <p data-editable>اطلب توصية كتب تناسب اهتمامك عبر البريد الإلكتروني، ونوصلها لك أينما كنت.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="recommend page" id="recommend">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">خدمة شخصية</span>
+      <h2 data-editable>وش بتحب تقرأ؟ خلّينا نختارلك</h2>
+      <p data-editable>عبّي النموذج وبعتلنا رسالة مباشرة على بريدنا، ونرجعلك بتوصية كتب تناسب ذوقك خلال يومين عمل.</p>
+    </div>
+    <form class="form-card" id="recForm">
+      <label for="rName">الاسم الكامل</label>
+      <input type="text" id="rName" required placeholder="مثال: علي محمد">
+
+      <label for="rEmail">بريدك الإلكتروني</label>
+      <input type="email" id="rEmail" required placeholder="example@email.com">
+
+      <label for="rGenre">التصنيف المفضّل</label>
+      <select id="rGenre">
+        <option>رواية</option>
+        <option>تطوير ذات</option>
+        <option>تاريخ</option>
+        <option>علوم</option>
+        <option>شعر</option>
+        <option>مراجع جامعية</option>
+        <option>أخرى</option>
+      </select>
+
+      <label for="rNotes">أخبرنا أكثر عن ذوقك (كتب أعجبتك سابقًا، مزاج معيّن...)</label>
+      <textarea id="rNotes" placeholder="مثلاً: أحب الروايات الطويلة ذات الطابع التاريخي..."></textarea>
+      <p class="hint">عند الضغط على "أرسل الطلب" سيُفتح تطبيق البريد لديك برسالة جاهزة للإرسال إلى library.jo26@gmail.com</p>
+
+      <button type="submit" class="btn">أرسل طلب التوصية</button>
+    </form>
+  </div>
+</section>
+
+<section class="order page" id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">إتمام الطلب</span>
+      <h2 data-editable>الدفع والتوصيل</h2>
+      <p data-editable>الدفع متاح حاليًا عبر محفظة أمنية uWallet فقط. بعد التحويل، أرفق صورة الفاتورة لتأكيد طلبك.</p>
+    </div>
+
+    <div class="order-grid">
+      <div class="pay-card">
+        <h3>طريقة الدفع — محفظة أمنية uWallet</h3>
+        <ul class="steps">
+          <li>افتح تطبيق أمنية uWallet وابدأ عملية "تحويل أموال".</li>
+          <li>أدخل الرقم الموضح أدناه باسم <strong>علي الصيص</strong>.</li>
+          <li>أدخل المبلغ المطلوب حسب طلبك وأكمل التحويل.</li>
+          <li>التقط صورة لفاتورة/إيصال التحويل.</li>
+          <li>ارفع الصورة في النموذج المجاور وأرسل طلبك.</li>
+        </ul>
+
+        <div class="wallet-box">
+          <div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">اسم المستلم: علي الصيص</div>
+            <div class="num" id="walletNum">00962 7 8867 2606</div>
+          </div>
+          <button type="button" class="copy-btn" id="copyBtn">نسخ الرقم</button>
+        </div>
+
+        <div class="note">⚠ يُرجى عدم إرسال أي مبلغ قبل التأكد من تفاصيل طلبك. لا تُعالَج الطلبات إلا بعد إرفاق صورة الفاتورة.</div>
+      </div>
+
+      <form class="pay-card" id="orderForm" style="background:var(--bg-2);">
+        <h3>تفاصيل الطلب وإرفاق الفاتورة</h3>
+
+        <div class="order-date-box">📅 تاريخ الطلب: <strong id="orderDateDisplay"></strong></div>
+
+        <label for="oName">الاسم الكامل</label>
+        <input type="text" id="oName" required>
+
+        <label for="oPhone">رقم الجوال</label>
+        <input type="tel" id="oPhone" required placeholder="07XXXXXXXX">
+
+        <label for="oTeacher">اسم المعلم</label>
+        <input type="text" id="oTeacher" required placeholder="اسم المعلم/ـة">
+
+        <label for="oGrade">الصف / الجيل</label>
+        <input type="text" id="oGrade" required placeholder="مثال: الصف السابع">
+
+        <label for="oSemester">الفصل الدراسي</label>
+        <select id="oSemester">
+          <option value="الفصل الأول">الفصل الأول</option>
+          <option value="الفصل الثاني">الفصل الثاني</option>
+          <option value="المكثف">المكثف</option>
+        </select>
+
+        <label for="oBooks">تفاصيل الطلب</label>
+        <textarea id="oBooks" required placeholder="اسم الكتاب أو الخدمة المطلوبة (طباعة، تجليد...) والكمية..."></textarea>
+
+        <label for="oAddress">عنوان التوصيل</label>
+        <input type="text" id="oAddress" required placeholder="المدينة، الحي، أقرب معلم">
+
+        <label>صورة فاتورة التحويل</label>
+        <div class="file-drop" id="dropZone">اضغط هنا لرفع صورة الفاتورة، أو اسحبها وأفلتها</div>
+        <input type="file" id="invoiceFile" accept="image/*" style="display:none;" required>
+        <img id="invoicePreview" alt="معاينة صورة الفاتورة">
+
+        <button type="submit" class="btn" style="width:100%;justify-content:center;margin-top:8px;">تأكيد الطلب وإرسال الفاتورة</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="reviews page" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">صوت الطلبة</span>
+      <h2 data-editable>آراء الطلاب فينا</h2>
+      <p data-editable>شارك تجربتك مع مكتبة قوقل، ورأيك بينشر مباشرة على الموقع ليستفيد منه باقي الطلبة.</p>
+    </div>
+    <div class="reviews-layout">
+      <form class="form-card" id="reviewForm" style="margin:0;">
+        <label for="rvName">اسمك</label>
+        <input type="text" id="rvName" required placeholder="مثال: سارة أحمد">
+
+        <label>تقييمك</label>
+        <div class="star-pick" id="starPick">
+          <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+        </div>
+
+        <label for="rvText">رأيك بالخدمة</label>
+        <textarea id="rvText" required placeholder="شاركنا تجربتك مع المكتبة..."></textarea>
+
+        <button type="submit" class="btn">نشر رأيي</button>
+      </form>
+
+      <div id="reviewsList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="announcements page" id="announcements">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">آخر الأخبار</span>
+      <h2 data-editable>الإعلانات</h2>
+      <p data-editable>كل جديد عن المكتبة: عروض، أوقات دوام، أو خدمات جديدة. شاركنا رأيك في التعليقات.</p>
+    </div>
+    <div class="ann-layout">
+      <div id="annList"></div>
+
+      <div id="annAdminArea">
+        <!-- بوابة دخول المسؤول: تُستبدل بنموذج النشر بعد إدخال كلمة المرور الصحيحة -->
+        <div class="admin-gate" id="adminGate">
+          <h3 style="font-family:'Amiri',serif;color:var(--ink);font-size:18px;margin-bottom:14px;">نشر إعلان جديد (للإدارة فقط)</h3>
+          <p style="margin-bottom:14px;">هذا القسم مخصص للإدارة فقط. أدخل كلمة المرور لتتمكن من نشر إعلان.</p>
+          <label for="adminPass">كلمة المرور</label>
+          <div style="position:relative;">
+            <input type="password" id="adminPass" placeholder="••••••••" style="padding-left:44px;">
+            <button type="button" id="togglePass" aria-label="إظهار/إخفاء كلمة المرور" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:17px;padding:6px;">👁</button>
+          </div>
+          <p class="err" id="adminErr">كلمة المرور غير صحيحة.</p>
+          <button type="button" class="btn" id="adminLoginBtn" style="width:100%;justify-content:center;">دخول</button>
+        </div>
+
+        <form class="form-card" id="annForm" style="margin:0;display:none;">
+          <span class="admin-badge">✓ مسجّل دخول كمسؤول</span>
+          <button type="button" class="admin-logout" id="adminLogoutBtn">تسجيل خروج</button>
+          <h3 style="font-family:'Amiri',serif;color:var(--ink);font-size:19px;margin-bottom:16px;">نشر إعلان جديد</h3>
+          <label for="annTitle">عنوان الإعلان</label>
+          <input type="text" id="annTitle" required placeholder="مثال: عرض خاص على الطباعة">
+
+          <label for="annText">تفاصيل الإعلان</label>
+          <textarea id="annText" required placeholder="اكتب تفاصيل الإعلان هنا..."></textarea>
+
+          <label for="annPhone">رقم هاتف للتواصل (اختياري)</label>
+          <input type="tel" id="annPhone" placeholder="07XXXXXXXX">
+
+          <label for="annWebsite">رابط موقع/صفحة (اختياري)</label>
+          <input type="url" id="annWebsite" placeholder="https://...">
+
+          <label>صورة الإعلان (اختياري)</label>
+          <div class="file-drop" id="annDropZone">اضغط هنا لرفع صورة للإعلان، أو اسحبها وأفلتها</div>
+          <input type="file" id="annImageFile" accept="image/*" style="display:none;">
+          <img id="annImagePreview" alt="معاينة صورة الإعلان" style="max-height:220px;border:1px solid var(--line);display:none;margin-bottom:20px;">
+
+          <label>فيديو الإعلان (اختياري)</label>
+          <div class="file-drop" id="annVideoDropZone">اضغط هنا لرفع فيديو للإعلان، أو اسحبه وأفلته</div>
+          <input type="file" id="annVideoFile" accept="video/*" style="display:none;">
+          <video id="annVideoPreview" controls style="max-height:220px;width:100%;border:1px solid var(--line);display:none;margin-bottom:20px;"></video>
+
+          <button type="submit" class="btn">نشر الإعلان</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="notes page" id="notes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">رأيك يهمنا</span>
+      <h2 data-editable>عندك ملاحظة؟ راسلنا</h2>
+      <p data-editable>أي ملاحظة أو اقتراح بتوصلنا مباشرة على بريدنا الإلكتروني باسمك.</p>
+    </div>
+    <form class="form-card notes-wrap" id="noteForm">
+      <label for="nName">اسمك</label>
+      <input type="text" id="nName" required placeholder="مثال: محمد علي">
+
+      <label for="nText">نص الملاحظة</label>
+      <textarea id="nText" required placeholder="اكتب ملاحظتك أو اقتراحك هنا..."></textarea>
+      <p class="hint">عند الإرسال سيُفتح تطبيق البريد لديك وتوصلنا الملاحظة باسمك على library.jo26@gmail.com</p>
+
+      <button type="submit" class="btn">إرسال الملاحظة</button>
+    </form>
+  </div>
+</section>
+
+<section class="contact page" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">تواصل معنا</span>
+      <h2 data-editable>وين تلاقينا</h2>
+    </div>
+    <div class="grid-contact">
+      <div class="contact-card">
+        <div class="ic">✉️</div>
+        <h4>البريد الإلكتروني</h4>
+        <a href="mailto:library.jo26@gmail.com">library.jo26@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="ic">💬</div>
+        <h4>واتساب</h4>
+        <a href="https://wa.me/962790973192" target="_blank" rel="noopener">0790973192</a>
+      </div>
+      <div class="contact-card">
+        <div class="ic">📍</div>
+        <h4 data-editable>الموقع</h4>
+        <p data-editable>مخيم الزعتري - طريق السوق - تقاطع الصرافين</p>
+      </div>
+      <div class="contact-card">
+        <div class="ic">👤</div>
+        <h4>الإدارة</h4>
+        <p>علي الصيص — محمد قالوشة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="serif">مكتبة قوقل</div>
+    <p>خدمات شاملة للطلبة والجامعات — مخيم الزعتري</p>
+    <p class="mgmt">بإدارة: علي الصيص ومحمد قالوشة</p>
+  </div>
+</footer>
+
+<script>
+  /* ====== التنقل بين الصفحات (صفحة واحدة تظهر في كل مرة) ====== */
+  function showPage(id){
+    const target = document.getElementById(id);
+    if(!target || !target.classList.contains('page')) id = 'home';
+    document.querySelectorAll('.page').forEach(p=> p.classList.toggle('active', p.id === id));
+    document.querySelectorAll('.nav-links a').forEach(a=>{
+      a.classList.toggle('current', a.getAttribute('href') === '#' + id);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', function(e){
+      const id = this.getAttribute('href').slice(1);
+      if(!document.getElementById(id)) return;
+      e.preventDefault();
+      showPage(id);
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+  const initialId = (location.hash && document.getElementById(location.hash.slice(1))) ? location.hash.slice(1) : 'home';
+  showPage(initialId);
+
+  /* ====== نسخ رقم المحفظة ====== */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    const num = document.getElementById('walletNum').innerText.replace(/\s/g,'');
+    navigator.clipboard.writeText(num).then(()=>{
+      this.textContent = 'تم النسخ ✓';
+      setTimeout(()=> this.textContent = 'نسخ الرقم', 1800);
+    });
+  });
+
+  /* ====== نموذج توصية الكتب (بريد إلكتروني) ====== */
+  document.getElementById('recForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('rName').value;
+    const email = document.getElementById('rEmail').value;
+    const genre = document.getElementById('rGenre').value;
+    const notes = document.getElementById('rNotes').value;
+    const subject = encodeURIComponent('طلب توصية كتب من ' + name);
+    const body = encodeURIComponent(
+      'الاسم: ' + name + '\n' +
+      'البريد للرد: ' + email + '\n' +
+      'التصنيف المفضل: ' + genre + '\n' +
+      'تفاصيل إضافية:\n' + notes
+    );
+    window.location.href = `mailto:library.jo26@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  /* ====== تاريخ الطلب التلقائي ====== */
+  function todayAr(){
+    return new Date().toLocaleDateString('ar-EG');
+  }
+  document.getElementById('orderDateDisplay').textContent = todayAr();
+
+  /* ====== رفع صورة الفاتورة ====== */
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('invoiceFile');
+  const preview = document.getElementById('invoicePreview');
+
+  dropZone.addEventListener('click', ()=> fileInput.click());
+  fileInput.addEventListener('change', handleFile);
+  dropZone.addEventListener('dragover', e=>{ e.preventDefault(); });
+  dropZone.addEventListener('drop', e=>{
+    e.preventDefault();
+    if(e.dataTransfer.files.length){
+      fileInput.files = e.dataTransfer.files;
+      handleFile();
+    }
+  });
+
+  function handleFile(){
+    const file = fileInput.files[0];
+    if(!file) return;
+    dropZone.textContent = 'تم اختيار الملف: ' + file.name;
+    dropZone.classList.add('has-file');
+    const reader = new FileReader();
+    reader.onload = e=>{
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!fileInput.files.length){
+      alert('يرجى إرفاق صورة فاتورة التحويل قبل إرسال الطلب.');
+      return;
+    }
+    const name = document.getElementById('oName').value;
+    const phone = document.getElementById('oPhone').value;
+    const teacher = document.getElementById('oTeacher').value;
+    const grade = document.getElementById('oGrade').value;
+    const semester = document.getElementById('oSemester').value;
+    const books = document.getElementById('oBooks').value;
+    const address = document.getElementById('oAddress').value;
+    const orderDate = todayAr();
+    const subject = encodeURIComponent('طلب جديد من ' + name);
+    const body = encodeURIComponent(
+      'تاريخ الطلب: ' + orderDate + '\n' +
+      'الاسم: ' + name + '\n' +
+      'الجوال: ' + phone + '\n' +
+      'اسم المعلم: ' + teacher + '\n' +
+      'الصف / الجيل: ' + grade + '\n' +
+      'الفصل الدراسي: ' + semester + '\n' +
+      'تفاصيل الطلب:\n' + books + '\n' +
+      'عنوان التوصيل: ' + address + '\n\n' +
+      'ملاحظة: تم تحويل المبلغ عبر محفظة أمنية uWallet إلى الرقم 00962788672606 باسم علي الصيص. الرجاء إرفاق صورة الفاتورة يدويًا في رسالة البريد قبل الإرسال.'
+    );
+    alert('سيُفتح تطبيق البريد لديك. الرجاء إرفاق صورة الفاتورة المحفوظة يدويًا قبل الإرسال، لأن المتصفح لا يسمح بإرفاقها تلقائيًا.');
+    window.location.href = `mailto:library.jo26@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  /* ====== الملاحظات (بريد إلكتروني) ====== */
+  document.getElementById('noteForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('nName').value;
+    const text = document.getElementById('nText').value;
+    const subject = encodeURIComponent('ملاحظة من ' + name);
+    const body = encodeURIComponent('الاسم: ' + name + '\nالملاحظة:\n' + text);
+    window.location.href = `mailto:library.jo26@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  /* ====== التقييمات (يمكن لأي زائر إضافة رأي - تُحفظ محليًا في المتصفح) ====== */
+  let stars = 0;
+  document.querySelectorAll('#starPick span').forEach(s=>{
+    s.addEventListener('click', ()=>{
+      stars = parseInt(s.dataset.v);
+      document.querySelectorAll('#starPick span').forEach(x=>{
+        x.classList.toggle('active', parseInt(x.dataset.v) <= stars);
+      });
+    });
+  });
+
+  function loadReviews(){
+    return JSON.parse(localStorage.getItem('mg_reviews') || '[]');
+  }
+  function saveReviews(list){
+    localStorage.setItem('mg_reviews', JSON.stringify(list));
+  }
+  function renderReviews(){
+    const list = loadReviews();
+    const el = document.getElementById('reviewsList');
+    if(!list.length){
+      el.innerHTML = '<div class="empty-state">لا توجد آراء بعد. كن أول من يشارك تجربته!</div>';
+      return;
+    }
+    el.innerHTML = list.slice().reverse().map((r, idxRev)=>{
+      const realIdx = list.length - 1 - idxRev;
+      return `
+      <div class="review-card">
+        <div class="review-head">
+          <div class="avatar">${(r.name||'؟').trim().charAt(0)}</div>
+          <div>
+            <div class="review-name">${escapeHtml(r.name)}</div>
+            <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+          </div>
+        </div>
+        <div class="review-text">${escapeHtml(r.text)}</div>
+        <div class="review-date">${r.date}</div>
+        <button type="button" class="review-del" data-idx="${realIdx}">حذف الرأي</button>
+      </div>`;
+    }).join('');
+
+    el.querySelectorAll('.review-del').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const pwd = prompt('أدخل كلمة المرور لحذف هذا الرأي:');
+        if(pwd === null) return;
+        if(pwd !== ADMIN_PASSWORD){ alert('كلمة المرور غير صحيحة.'); return; }
+        const idx = parseInt(btn.dataset.idx);
+        const list = loadReviews();
+        list.splice(idx,1);
+        saveReviews(list);
+        renderReviews();
+      });
+    });
+  }
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  document.getElementById('reviewForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('rvName').value;
+    const text = document.getElementById('rvText').value;
+    if(stars === 0){ alert('يرجى اختيار تقييم بالنجوم.'); return; }
+    const list = loadReviews();
+    list.push({name, text, stars, date: todayAr()});
+    saveReviews(list);
+    renderReviews();
+    this.reset();
+    stars = 0;
+    document.querySelectorAll('#starPick span').forEach(x=> x.classList.remove('active'));
+  });
+
+  /* ====== كلمة مرور الإدارة الموحّدة (نشر/حذف إعلانات وتعليقات وآراء + وضع التعديل) ====== */
+  const ADMIN_PASSWORD = "ali.0788672606"; // كلمة مرور المدير
+
+  function loadAnns(){
+    return JSON.parse(localStorage.getItem('mg_announcements') || '[]');
+  }
+  function saveAnns(list){
+    localStorage.setItem('mg_announcements', JSON.stringify(list));
+  }
+  function isAdmin(){
+    return sessionStorage.getItem('mg_is_admin') === '1';
+  }
+  function renderAnns(){
+    const list = loadAnns();
+    const el = document.getElementById('annList');
+    if(!list.length){
+      el.innerHTML = '<div class="empty-state">لا توجد إعلانات حاليًا. تابعونا لمعرفة آخر الأخبار.</div>';
+      return;
+    }
+    el.innerHTML = list.slice().reverse().map((a, idxRev)=>{
+      const realIdx = list.length - 1 - idxRev;
+      const comments = a.comments || [];
+      return `
+      <div class="ann-card">
+        <span class="ann-tag">إعلان</span>
+        ${a.image ? `<img src="${a.image}" alt="${escapeHtml(a.title)}">` : ''}
+        ${a.video ? `<video controls src="${a.video}"></video>` : ''}
+        <h4>${escapeHtml(a.title)}</h4>
+        <p>${escapeHtml(a.text)}</p>
+        ${a.phone ? `<p>📞 <a href="tel:${escapeHtml(a.phone)}">${escapeHtml(a.phone)}</a></p>` : ''}
+        ${a.website ? `<p>🔗 <a href="${escapeHtml(a.website)}" target="_blank" rel="noopener">${escapeHtml(a.website)}</a></p>` : ''}
+        <div class="review-date">${a.date}</div>
+        <button type="button" class="ann-del" data-idx="${realIdx}">حذف الإعلان</button>
+
+        <div class="comments-box">
+          <h5>التعليقات (${comments.length})</h5>
+          <div class="comments-list">
+            ${ comments.length ? comments.map((c,ci)=>`
+              <div class="comment-item">
+                <div class="comment-head">
+                  <strong>${escapeHtml(c.name)}</strong>
+                  <span class="comment-date">${c.date}</span>
+                </div>
+                <p>${escapeHtml(c.text)}</p>
+                <button type="button" class="comment-del" data-idx="${realIdx}" data-cidx="${ci}">حذف التعليق</button>
+              </div>
+            `).join('') : '<p class="empty-comment">لا توجد تعليقات بعد. كن أول من يعلّق!</p>' }
+          </div>
+          <form class="comment-form" data-idx="${realIdx}">
+            <input type="text" class="c-name" placeholder="اسمك" required>
+            <textarea class="c-text" placeholder="اكتب تعليقك هنا..." required></textarea>
+            <button type="submit" class="btn" style="padding:8px 16px;font-size:13px;">إضافة تعليق</button>
+          </form>
+        </div>
+      </div>`;
+    }).join('');
+
+    el.querySelectorAll('.ann-del').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const pwd = prompt('أدخل كلمة المرور لحذف هذا الإعلان:');
+        if(pwd === null) return;
+        if(pwd !== ADMIN_PASSWORD){ alert('كلمة المرور غير صحيحة.'); return; }
+        const idx = parseInt(btn.dataset.idx);
+        const list = loadAnns();
+        list.splice(idx,1);
+        saveAnns(list);
+        renderAnns();
+      });
+    });
+
+    el.querySelectorAll('.comment-del').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const pwd = prompt('أدخل كلمة المرور لحذف هذا التعليق:');
+        if(pwd === null) return;
+        if(pwd !== ADMIN_PASSWORD){ alert('كلمة المرور غير صحيحة.'); return; }
+        const idx = parseInt(btn.dataset.idx);
+        const cIdx = parseInt(btn.dataset.cidx);
+        const list = loadAnns();
+        if(list[idx] && list[idx].comments){
+          list[idx].comments.splice(cIdx,1);
+          saveAnns(list);
+          renderAnns();
+        }
+      });
+    });
+
+    el.querySelectorAll('.comment-form').forEach(form=>{
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const idx = parseInt(form.dataset.idx);
+        const name = form.querySelector('.c-name').value;
+        const text = form.querySelector('.c-text').value;
+        const list = loadAnns();
+        if(!list[idx]) return;
+        if(!list[idx].comments) list[idx].comments = [];
+        list[idx].comments.push({name, text, date: todayAr()});
+        saveAnns(list);
+        renderAnns();
+      });
+    });
+  }
+
+  function updateAdminUI(){
+    document.getElementById('adminGate').style.display = isAdmin() ? 'none' : 'block';
+    document.getElementById('annForm').style.display = isAdmin() ? 'block' : 'none';
+    renderAnns();
+  }
+
+  document.getElementById('togglePass').addEventListener('click', function(){
+    const input = document.getElementById('adminPass');
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    this.textContent = showing ? '👁' : '🙈';
+  });
+
+  document.getElementById('adminLoginBtn').addEventListener('click', ()=>{
+    const val = document.getElementById('adminPass').value;
+    if(val === ADMIN_PASSWORD){
+      sessionStorage.setItem('mg_is_admin','1');
+      document.getElementById('adminErr').style.display = 'none';
+      document.getElementById('adminPass').value = '';
+      updateAdminUI();
+    } else {
+      document.getElementById('adminErr').style.display = 'block';
+    }
+  });
+
+  document.getElementById('adminLogoutBtn').addEventListener('click', ()=>{
+    sessionStorage.removeItem('mg_is_admin');
+    updateAdminUI();
+  });
+
+  /* ====== صورة الإعلان ====== */
+  const annDropZone = document.getElementById('annDropZone');
+  const annImageFile = document.getElementById('annImageFile');
+  const annImagePreview = document.getElementById('annImagePreview');
+  let annImageData = '';
+
+  annDropZone.addEventListener('click', ()=> annImageFile.click());
+  annImageFile.addEventListener('change', handleAnnImage);
+  annDropZone.addEventListener('dragover', e=>{ e.preventDefault(); });
+  annDropZone.addEventListener('drop', e=>{
+    e.preventDefault();
+    if(e.dataTransfer.files.length){
+      annImageFile.files = e.dataTransfer.files;
+      handleAnnImage();
+    }
+  });
+
+  function handleAnnImage(){
+    const file = annImageFile.files[0];
+    if(!file) return;
+    annDropZone.textContent = 'تم اختيار الملف: ' + file.name;
+    annDropZone.classList.add('has-file');
+    const reader = new FileReader();
+    reader.onload = e=>{
+      annImageData = e.target.result;
+      annImagePreview.src = annImageData;
+      annImagePreview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetAnnImage(){
+    annImageData = '';
+    annImageFile.value = '';
+    annImagePreview.style.display = 'none';
+    annDropZone.textContent = 'اضغط هنا لرفع صورة للإعلان، أو اسحبها وأفلتها';
+    annDropZone.classList.remove('has-file');
+  }
+
+  /* ====== فيديو الإعلان ====== */
+  const annVideoDropZone = document.getElementById('annVideoDropZone');
+  const annVideoFile = document.getElementById('annVideoFile');
+  const annVideoPreview = document.getElementById('annVideoPreview');
+  let annVideoData = '';
+
+  annVideoDropZone.addEventListener('click', ()=> annVideoFile.click());
+  annVideoFile.addEventListener('change', handleAnnVideo);
+  annVideoDropZone.addEventListener('dragover', e=>{ e.preventDefault(); });
+  annVideoDropZone.addEventListener('drop', e=>{
+    e.preventDefault();
+    if(e.dataTransfer.files.length){
+      annVideoFile.files = e.dataTransfer.files;
+      handleAnnVideo();
+    }
+  });
+
+  function handleAnnVideo(){
+    const file = annVideoFile.files[0];
+    if(!file) return;
+    annVideoDropZone.textContent = 'تم اختيار الملف: ' + file.name;
+    annVideoDropZone.classList.add('has-file');
+    const reader = new FileReader();
+    reader.onload = e=>{
+      annVideoData = e.target.result;
+      annVideoPreview.src = annVideoData;
+      annVideoPreview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetAnnVideo(){
+    annVideoData = '';
+    annVideoFile.value = '';
+    annVideoPreview.style.display = 'none';
+    annVideoPreview.removeAttribute('src');
+    annVideoDropZone.textContent = 'اضغط هنا لرفع فيديو للإعلان، أو اسحبه وأفلته';
+    annVideoDropZone.classList.remove('has-file');
+  }
+
+  document.getElementById('annForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!isAdmin()) return;
+    const title = document.getElementById('annTitle').value;
+    const text = document.getElementById('annText').value;
+    const phone = document.getElementById('annPhone').value;
+    const website = document.getElementById('annWebsite').value;
+    const list = loadAnns();
+    list.push({
+      title, text, phone, website,
+      image: annImageData,
+      video: annVideoData,
+      date: todayAr(),
+      comments: []
+    });
+    saveAnns(list);
+    renderAnns();
+    this.reset();
+    resetAnnImage();
+    resetAnnVideo();
+    alert('اهلاً بك في اسرتنا (علي الصيص)');
+  });
+
+  /* ====== وضع التعديل المباشر على الصفحة (محمي بكلمة المرور) ======
+     يسمح لصاحب الموقع بالضغط على أي نص (عنوان/فقرة) معلّم بـ data-editable وتعديله
+     مباشرة من المتصفح. التعديلات تُحفظ في localStorage لهذا الجهاز/المتصفح،
+     لذلك تبقى محفوظة عند العودة لاحقًا من نفس الجهاز. */
+  const editToggleBtn = document.getElementById('editToggleBtn');
+  const editables = document.querySelectorAll('[data-editable]');
+
+  // إعطاء كل عنصر قابل للتعديل معرّفًا ثابتًا بناءً على موقعه في الصفحة
+  editables.forEach((el, i)=> el.dataset.editId = 'ed_' + i);
+
+  function loadEdits(){
+    return JSON.parse(localStorage.getItem('mg_text_edits') || '{}');
+  }
+  function saveEdit(id, html){
+    const edits = loadEdits();
+    edits[id] = html;
+    localStorage.setItem('mg_text_edits', JSON.stringify(edits));
+  }
+  function applySavedEdits(){
+    const edits = loadEdits();
+    editables.forEach(el=>{
+      const saved = edits[el.dataset.editId];
+      if(saved !== undefined) el.innerHTML = saved;
+    });
+  }
+
+  function isEditMode(){
+    return sessionStorage.getItem('mg_edit_mode') === '1';
+  }
+  function setEditMode(on){
+    document.body.classList.toggle('edit-on', on);
+    editables.forEach(el=> el.contentEditable = on ? 'true' : 'false');
+    editToggleBtn.textContent = on ? '🔓 إنهاء التعديل' : '🔒 وضع التعديل';
+    editToggleBtn.classList.toggle('is-on', on);
+  }
+
+  editToggleBtn.addEventListener('click', ()=>{
+    if(isEditMode()){
+      sessionStorage.removeItem('mg_edit_mode');
+      setEditMode(false);
+      return;
+    }
+    const pwd = prompt('أدخل كلمة المرور لتفعيل وضع التعديل:');
+    if(pwd === null) return;
+    if(pwd !== ADMIN_PASSWORD){ alert('كلمة المرور غير صحيحة.'); return; }
+    sessionStorage.setItem('mg_edit_mode','1');
+    setEditMode(true);
+  });
+
+  editables.forEach(el=>{
+    el.addEventListener('blur', ()=>{
+      if(!isEditMode()) return;
+      saveEdit(el.dataset.editId, el.innerHTML);
+    });
+  });
+
+  /* ====== تشغيل أولي ====== */
+  applySavedEdits();
+  renderReviews();
+  updateAdminUI();
+  setEditMode(isEditMode());
+</script>
+
+</body>
+</html>
